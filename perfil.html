@@ -826,8 +826,8 @@
                      { nome:"Farmácia Exemplo Central", nif:"500000001", n:23, valor:118.42, de:"Outros", para:"Saúde" },
                      { nome:"Clínica Dentária Fictícia", nif:"500000002", n:9, valor:96.10, de:"Outros", para:"Saúde" }] }] } },
       rendas:{ status:"done", data:{ contratos:0, activos:0, recibos:0 } },
-      situacao:{ status:"done", data:{ dividas:{n:0}, coimas:{n:0}, agenda:{ n:2, proximos:[
-        { data:"25/02", desc:"Validar faturas no e-Fatura" }, { data:"30/06", desc:"Entregar a declaração de IRS" } ] } } },
+      situacao:{ status:"done", data:{ dividas:{n:0}, coimas:{n:0}, agenda:{ n:1, proximos:[
+        { data:"30/06", desc:"Entregar a declaração de IRS" } ] } } },
       atividade:{ status:"done", data:{ declaracoes:0, cessada:null } },
       atividade_integrada:{ status:"done", data:{ disponivel:false } },
       patrimonio:{ status:"done", data:{ imoveis:1, lista:[{ artigo:"U-0000", freguesia:"(exemplo)" }] } },
@@ -1095,9 +1095,9 @@
     var d = prof.detalhes, ob = [];
     function add(titulo, porque, kw){ ob.push({ titulo:titulo, porque:porque, prazo: kw?agendaMatch(prof,kw):null }); }
 
-    add("Entregar a declaração de IRS", "Rendimentos sujeitos a IRS. Prazo habitual: abril a junho.", ["irs","modelo 3","declara"]);
+    add("Entregar a declaração de IRS", "Rendimentos sujeitos a IRS. A declaração é entregue de 1 de abril a 30 de junho, mesmo que 30 de junho não seja dia útil (art. 60.º n.º 1 CIRS).", ["irs","modelo 3","declara"]);
     if (d.efatura) add("Validar faturas pendentes no e-Fatura",
-      (d.efatura.porClassificar||0)+" por classificar - contam para as deduções à coleta. Prazo habitual: 25 de fevereiro.", ["fatura","despesa"]);
+      (d.efatura.porClassificar||0)+" por classificar - contam para as deduções à coleta. A AT apura as deduções com as faturas comunicadas até ao final de fevereiro do ano seguinte ao da emissão (art. 78.º-B n.º 5 CIRS).", ["fatura","despesa"]);
     if (cats.B){
       add("IRS - Anexo B", "Tens atividade aberta / recibos verdes (categoria B).", ["irs"]);
       // The IVA duty follows the official Enquadramento em IVA of the signed Atividade Exercida
@@ -1130,7 +1130,7 @@
       add("IRS - Anexo F", "Tens contratos de arrendamento ativos (categoria F).", ["irs"]);
       add("Emitir recibos de renda eletrónicos", "Cada renda recebida deve ter recibo eletrónico no Portal das Finanças.", ["renda","recibo"]);
     }
-    if (cats.IMI) add("IMI", ((d.patrimonio&&d.patrimonio.imoveis)||0)+" imóvel(is) - IMI pago normalmente em maio (ou em prestações).", ["imi"]);
+    if (cats.IMI) add("IMI", ((d.patrimonio&&d.patrimonio.imoveis)||0)+" imóvel(is) - o IMI é pago em maio até 100 €, em duas prestações (maio e novembro) acima de 100 € e até 500 €, ou em três (maio, agosto e novembro) acima de 500 € (art. 120.º n.º 1 CIMI).", ["imi"]);
     if (d.situacao && d.situacao.dividas && d.situacao.dividas.n>0)
       add("Regularizar dívidas", d.situacao.dividas.n+" dívida(s) em aberto nas Finanças.", ["dívida","divida","pagamento"]);
     // self-declared deductions feed the IRS to-do

@@ -1,13 +1,13 @@
 {
-  "current": "2026.10.10.1",
+  "current": "2026.12.01.1",
   "repo": "https://github.com/nobodykr/efatura-helper",
-  "source_commit": "56c41fa851698e71a61d805720363a3e0c83e223",
-  "source": "https://github.com/nobodykr/efatura-helper/blob/56c41fa851698e71a61d805720363a3e0c83e223/tool.js",
+  "source_commit": "955ef806f870e35eb358bfbc49a28fdee4baab9a",
+  "source": "https://github.com/nobodykr/efatura-helper/blob/955ef806f870e35eb358bfbc49a28fdee4baab9a/tool.js",
   "files": {
     "tool.js": {
-      "version": "2026.10.10.1",
-      "integrity": "sha384-ZeJ+x8RRqF+NQL4f14PcKVdcb5EOubbIFOp1Qp3mj5PtFEaXQ8YcifGRUdrHwPPg",
-      "bytes": 221862
+      "version": "2026.12.01.1",
+      "integrity": "sha384-+8AqsX0OTmjSnWYYuOpTe/f5C8QS7cyy124cSdGmuWKkis7QJV2E7z1Etv7lpBq8",
+      "bytes": 221957
     }
   },
   "note": "Provably-fair release manifest. The served tool.js must hash to `integrity` (verify at /verificar); `source_commit` is the immutable Git commit containing that exact file."

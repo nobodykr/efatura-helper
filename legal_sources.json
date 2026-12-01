@@ -9,7 +9,7 @@
   "sources": [
     {
       "id": "cirs-78b",
-      "governs": "C99 despesas gerais familiares - 35% ate 250 EUR",
+      "governs": "C99 despesas gerais familiares - 35% ate 250 EUR; prazo de comunicacao das faturas para apuramento das deducoes (n.º 5)",
       "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-912821425",
       "type": "artigo",
       "critical": true,
@@ -21,9 +21,10 @@
         "correspondente a 35 % do valor suportado por qualquer membro do agregado familiar",
         "com o limite global de (euro) 250 para cada sujeito passivo",
         "No caso de famílias monoparentais, a dedução prevista no n.º 1 é de 45 %",
-        "com o limite global de (euro) 335"
+        "com o limite global de (euro) 335",
+        "até ao final do mês de fevereiro do ano seguinte ao da sua emissão"
       ],
-      "source_note": "Lido em 2026-10-07 com dre.mjs article na pagina DEDICADA e, para anos passados, no historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs).",
+      "source_note": "Lido em 2026-10-07 com dre.mjs article na pagina DEDICADA e, para anos passados, no historico de versoes da mesma pagina ('Ver alteracoes ao texto'). Prazo do n.º 5 conferido na pagina dedicada em 2026-12-01. expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs).",
       "dre_versao_id": "912821425",
       "amended_by": "Decreto-Lei 49/2025, art. 2.º (em vigor 2025-07-01); antes Decreto-Lei 28/2019 art. 38.º (2019-02-16)",
       "expect_by_year": {
@@ -634,6 +635,36 @@
         ]
       },
       "source_note": "Lido em 2026-10-07 com dre.mjs get na pagina DEDICADA (id = FragmentoVersaoId do TOC, anexo certo) e, para anos passados, no historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs). A entrada cirs-78b (taxa e teto) continua a citar o diploma-pai."
+    },
+    {
+      "id": "cirs-60-n1",
+      "governs": "Prazo de entrega da declaracao de IRS (art. 60.º n.º 1)",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-185585809",
+      "type": "artigo",
+      "critical": true,
+      "dre_versao_id": "185585809",
+      "amended_by": "Lei 12/2022, art. 278.º (em vigor 2022-06-28)",
+      "expect": [
+        "60.º",
+        "de 1 de abril a 30 de junho, independentemente de este dia ser útil ou não útil"
+      ],
+      "source_note": "N.º 1 conferido na pagina dedicada em 2026-12-01."
+    },
+    {
+      "id": "cimi-120-n1",
+      "governs": "Meses de pagamento do IMI e limites de cada modalidade (art. 120.º n.º 1)",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2003-34499575-131774607",
+      "type": "artigo",
+      "critical": true,
+      "dre_versao_id": "131774607",
+      "amended_by": "Lei 2/2020, art. 352.º (em vigor 2020-04-01)",
+      "expect": [
+        "120.º",
+        "em uma prestação, no mês de maio, quando o seu montante seja igual ou inferior a 100 (euro)",
+        "em duas prestações, nos meses de maio e novembro, quando o seu montante seja superior a 100 (euro) e igual ou inferior a 500 (euro)",
+        "em três prestações, nos meses de maio, agosto e novembro, quando o seu montante seja superior a 500 (euro)"
+      ],
+      "source_note": "N.º 1, alíneas a) a c), conferido na pagina dedicada em 2026-12-01."
     },
     {
       "id": "cirs-68",

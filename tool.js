@@ -64,7 +64,7 @@
   var IMPACT_CONTRIBUTION_URL = API_BASE + "/contributions/impact";
   // Provably-fair versioning: this label is shown in the panel; the TRUTH is the file's sha384,
   // published per release in /versions.json and checkable at /verificar. Bump on any tool.js change.
-  var FB_VERSION = "2026.10.10.1";
+  var FB_VERSION = "2026.12.01.1";
 
   /* ADS AS INERT DATA (provably-fair Step 2). The sponsor strip is the ONE piece that should update
    * without re-pinning the core, so it is a DATA feed, not code: the pinned core fetches offers.json
@@ -611,7 +611,7 @@
    * An earlier version of this comment claimed the attributed amount could NOT be recovered. That
    * was wrong - it came from a probe that only enumerated <form action> and never saw the JS-driven
    * <a id="alterarDocumentoBtn">. The whole reason the wasted number is worth showing is that it CAN
-   * be fixed, until 25 February of the following year. Zero pending is normal once the queue is
+   * be fixed in e-Fatura. Zero pending is normal once the queue is
    * cleared, so that path still gets a real answer rather than an empty panel. */
   function renderResumo(o, nPend, room, full, recoverable, movCount) {
     /* room/full are computed by the CALLER, inside run(), because headroom() closes over that
@@ -624,6 +624,7 @@
     var gain = Math.max(0, (o.after || 0) - (o.before || 0));
     room = room || []; full = full || [];
     var h = "";
+    var deadline = 'A AT apura as dedu\u00e7\u00f5es com as faturas comunicadas at\u00e9 ao <b>final de fevereiro do ano seguinte ao da emiss\u00e3o</b> (art. 78.\u00ba-B n.\u00ba 5 CIRS).';
     // ONE number, and it is DEDUCTION recovered - this is IRS, not "ganhos". Total = the extra
     // deduction from classifying pending faturas + moving already-registered ones out of a full
     // ceiling. "Recuperar dedu\u00e7\u00e3o" (not "ganhar") is the honest frame.
@@ -659,7 +660,7 @@
            (DRAFT
              ? 'V\u00ea quais em <b>Detalhe</b> (marcadas <b>corrigir</b>) e corrige-as no e-Fatura, na p\u00e1gina de cada fatura: <b>Alterar</b> \u2192 setor \u2192 <b>Guardar</b>'
              : 'As pendentes podem ser aplicadas em <b>Detalhe</b>; as j\u00e1 classificadas corrigem-se no e-Fatura (<b>Alterar</b> \u2192 setor \u2192 <b>Guardar</b>)') +
-           ', at\u00e9 <b>25 de fevereiro de ' + (year + 1) + '</b>.</div>';
+           '.' + (nPend > 0 ? '' : '<br>' + deadline) + '</div>';
     } else if (o.wasted > 1) {
       // Over a ceiling but NOTHING to move - the honest, calm message. Exceeding Despesas Gerais is
       // normal: those merchants are only registered for that sector, so there is nowhere to put the
@@ -673,8 +674,8 @@
       h += '<div style="margin-top:10px;font-size:12px;color:#5a4600;background:#fdf8ec;border-left:3px solid #8a6100;padding:6px 8px">' +
            'Ao classificares, est\u00e1s a <b>declarar \u00e0 AT</b> que a compra foi nesse setor. ' +
            'Ser aceite n\u00e3o \u00e9 o mesmo que estar certo.</div>' +
-           '<p style="margin:8px 0 0;font-size:12px;color:#6b7780">Podes classificar at\u00e9 <b>25 de fevereiro de ' +
-           (year + 1) + '</b>. Abre <b>Detalhe</b> para escolher fatura a fatura.</p>';
+           '<p style="margin:8px 0 0;font-size:12px;color:#6b7780">' + deadline +
+           ' Abre <b>Detalhe</b> para escolher fatura a fatura.</p>';
     }
     box.innerHTML = h;
   }
