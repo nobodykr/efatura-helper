@@ -350,8 +350,8 @@ ok("old aggregate entries equal their replacement personal rules");
 // 6. verified annual brackets chain through check(); retain the 2026 table pin.
 if (!problems.length) ok(`${Object.values(snap.escaloes_irs).filter((b) => b.verified === true).length} verified annual tables: limits and columns A and B traceable to DRE`);
 const e26 = snap.escaloes_irs["2026"];
-if (!e26 || e26.continente.length !== 9 || e26.continente[0][0] !== 8342 || e26.continente[8][1] !== 0.48) bad("escaloes_irs.2026 is not the Lei 73-A/2025 table");
-else ok("escaloes_irs.2026: 9 brackets from CIRS 68.º (Lei 73-A/2025)");
+if (!e26 || e26.continente.length !== 9 || e26.continente[0][0] !== 8342 || e26.continente[0][1] !== 0.122 || e26.continente[5][1] !== 0.346 || e26.continente[8][1] !== 0.48) bad("escaloes_irs.2026 is not the Decreto-Lei 212/2026 table");
+else ok("escaloes_irs.2026: 9 brackets from CIRS 68.º (Decreto-Lei 212/2026)");
 for (const s of legal.sources.filter((x) => x.dre_versao_id))
   if (!s.url.endsWith("-" + s.dre_versao_id)) bad(`${s.id}: url does not point at the dedicated page ${s.dre_versao_id}`);
 ok("new sources point at dedicated article pages");
