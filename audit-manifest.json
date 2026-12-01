@@ -1,7 +1,7 @@
 {
-  "_generated": "make-audit.mjs a partir de deducoes.html + tool.js + year_snapshots.json + legal_sources.json (versão do tool.js 2026.10.10.1)",
+  "_generated": "make-audit.mjs a partir de deducoes.html + tool.js + year_snapshots.json + legal_sources.json (versão do tool.js 2026.12.01.1)",
   "_disclaimer": "GERADO automaticamente do código e das fontes, não curado. Cada linha é verificável: siga a fonte legal (DRE) e confirme o valor. Correr test-audit-sync.js garante que este ficheiro não desviou do código.",
-  "tool_version": "2026.10.10.1",
+  "tool_version": "2026.12.01.1",
   "rows": [
     {
       "code": "C01",
@@ -593,7 +593,8 @@
         "correspondente a 35 % do valor suportado por qualquer membro do agregado familiar",
         "com o limite global de (euro) 250 para cada sujeito passivo",
         "No caso de famílias monoparentais, a dedução prevista no n.º 1 é de 45 %",
-        "com o limite global de (euro) 335"
+        "com o limite global de (euro) 335",
+        "até ao final do mês de fevereiro do ano seguinte ao da sua emissão"
       ],
       "verified": true,
       "effective_years": [
