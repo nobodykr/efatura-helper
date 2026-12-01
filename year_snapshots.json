@@ -1197,7 +1197,7 @@
     "31.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-912821422",
     "32.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-70051835",
     "33.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-121035507",
-    "68.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-1000777567",
+    "68.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-1191281775",
     "CIVA 19.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-205104276",
     "CIVA 20.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912254979",
     "CIVA 21.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-902104190",
@@ -5417,27 +5417,27 @@
       "continente": [
         [
           8342,
-          0.125
+          0.122
         ],
         [
           12587,
-          0.157
+          0.152
         ],
         [
           17838,
-          0.212
+          0.207
         ],
         [
           23089,
-          0.241
+          0.236
         ],
         [
           29397,
-          0.311
+          0.306
         ],
         [
           43090,
-          0.349
+          0.346
         ],
         [
           46566,
@@ -5453,19 +5453,19 @@
         ]
       ],
       "media": [
-        0.125,
-        0.13579,
-        0.15823,
-        0.17705,
-        0.20579,
-        0.2513,
-        0.26472,
-        0.34856,
+        0.122,
+        0.13212,
+        0.15416,
+        0.17277,
+        0.20136,
+        0.24732,
+        0.26103,
+        0.34658,
         null
       ],
       "verified": true,
       "source_id": "cirs-68",
-      "_status": "CIRS 68.º n.º 1 na redacao da Lei 73-A/2025 (OE 2026, em vigor 2026-01-01), pagina dedicada 1000777567 lida em 2026-10-07: limite, taxa normal (A) e taxa media (B) por escalao. Parcela a abater nao e publicada na lei: nao guardada. O n.º 2 desta redacao ainda diz '8059 €' (limite de 2025); registado como lido, nao reconciliado.",
+      "_status": "CIRS 68.º n.º 1 na redacao do Decreto-Lei 212/2026 art. 2.º (em vigor 2026-11-05; aplica-se aos rendimentos de 2026: preambulo do decreto e regra da tabela em vigor a 31-12, ver source_note de cirs-68), pagina dedicada 1191281775 e texto do decreto lidos em 2026-12-01: limite, taxa normal (A) e taxa media (B) por escalao. Ate 2026-11-04 vigorou a tabela da Lei 73-A/2025 (12,50 / 15,70 / 21,20 / 24,10 / 31,10 / 34,90 nos seis primeiros escaloes), que nao se aplica a liquidacao de 2026. Parcela a abater nao e publicada na lei: nao guardada. O n.º 2 desta redacao ainda diz '8059 €' (limite de 2025); registado como lido, nao reconciliado.",
       "deducao_especifica_catA": 4587.09,
       "_deducao_especifica": "8,54 x IAS 2026 (537,13) = 4587,09 (CIRS 25.º n.º 1 a), Lei 45-A/2024; IAS da Portaria 480-A/2025/1); regra: current_values_2026_verified_isolation.rules.cirs25_1a_deducao_especifica."
     }

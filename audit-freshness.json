@@ -1,6 +1,6 @@
 {
-  "_checked": "2026-10-07",
-  "_checked_display": "7 de outubro de 2026",
+  "_checked": "2026-12-01",
+  "_checked_display": "1 de dezembro de 2026",
   "_method": "renderização + verificação de conteúdo dos expect[] (não apenas HTTP 200): confirma que o artigo, a taxa e o teto continuam na página oficial.",
   "sources": [
     {
@@ -96,6 +96,14 @@
       "status": "OK"
     },
     {
+      "id": "cirs-68a",
+      "status": "OK"
+    },
+    {
+      "id": "cirs-78",
+      "status": "OK"
+    },
+    {
       "id": "civa-19",
       "status": "OK"
     },
@@ -138,6 +146,54 @@
     {
       "id": "dl-97-2026",
       "status": "OK"
+    },
+    {
+      "id": "cirs-72",
+      "status": "OK"
+    },
+    {
+      "id": "cirs-41",
+      "status": "OK"
+    },
+    {
+      "id": "lei-56-2023-art50",
+      "status": "OK"
+    },
+    {
+      "id": "ebf-45c",
+      "status": "OK"
+    },
+    {
+      "id": "dl-97-2026-art2",
+      "status": "OK"
+    },
+    {
+      "id": "dl-97-2026-art3",
+      "status": "OK"
+    },
+    {
+      "id": "dl-97-2026-art18",
+      "status": "OK"
+    },
+    {
+      "id": "rmmg-2026",
+      "status": "OK"
+    },
+    {
+      "id": "cirs-12b",
+      "status": "OK"
+    },
+    {
+      "id": "lei45a-2024-irs-jovem",
+      "status": "OK"
+    },
+    {
+      "id": "cirs-22-progressividade",
+      "status": "OK"
+    },
+    {
+      "id": "at-irs-jovem-2025-folheto",
+      "status": "SKIP"
     }
   ]
 }
