@@ -72,6 +72,14 @@ ok("debt -> regularizar dividas", T.some(t => /Regularizar dívidas/.test(t)));
 ok("SS not-regularized -> regularizar SS", T.some(t => /Regularizar Segurança Social/.test(t)));
 const irsOb = obs.find(o => o.titulo === "Entregar a declaração de IRS");
 ok("IRS obligation picked up the agenda deadline", irsOb && irsOb.prazo && irsOb.prazo.data === "2026-06-30");
+ok("IRS names the statutory filing window and article",
+  /1 de abril a 30 de junho.*dia útil.*art\. 60\.º n\.º 1 CIRS/.test(irsOb?.porque));
+const efaturaOb = obs.find(o => /^Validar faturas/.test(o.titulo));
+ok("e-Fatura names the communication cutoff for deductions and article",
+  /deduções.*faturas comunicadas até ao final de fevereiro do ano seguinte ao da emissão.*art\. 78\.º-B n\.º 5 CIRS/.test(efaturaOb?.porque));
+const imiOb = obs.find(o => o.titulo === "IMI");
+ok("IMI names the three payment schedules and article",
+  /maio até 100 €.*maio e novembro.*500 €.*maio, agosto e novembro.*art\. 120\.º n\.º 1 CIMI/.test(imiOb?.porque));
 
 // A bare consumer (no categories) still gets IRS + e-Fatura, nothing else
 const bare = deriveObligations({ categorias: [], detalhes: { efatura: { porClassificar: 2 } } });
