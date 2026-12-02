@@ -76,8 +76,14 @@ So the order matters - commit tool.js BEFORE generating the manifest:
 3. `node make-versions.mjs` - regenerates versions.json: the published sha384 + `source_commit` (resolved
    from `git log -1 -- tool.js`) + the `source` blob URL on nobodykr. `node make-audit.mjs` - regenerates
    audit-manifest.json for /auditoria (fails loud via test-audit-sync.js if it drifts).
-4. Commit versions.json + audit-manifest.json, then `git push` to nobodykr - the push is what makes
-   `source_commit` resolve on GitHub (no separate `git push --tags` step to forget).
+4. Refresh audit-freshness.json: copy `~/.local/state/fiscal-monitor/audit-freshness.json` over it.
+   The daily legal sources check (fiscal-monitor `verify_sources.mjs`) writes its result there, not
+   into this checkout (since 02/12/2026, FISCALIDADE-103), so /auditoria shows the date of the
+   committed copy until a release refreshes it. Skip the copy if that file reports a source as
+   `MUDOU` or `INACESSIVEL`: settle the source first.
+   Commit versions.json + audit-manifest.json + audit-freshness.json, then `git push` to nobodykr -
+   the push is what makes `source_commit` resolve on GitHub (no separate `git push --tags` step to
+   forget).
 5. Rebuild the gated DEV favorite first: `node build-bookmarklet-dev.mjs`. `favorito-dev.html` is
    gitignored but IS deployed (it matches `*.html`), and it pins tool.js by SRI, so a copy left from
    an earlier FB_VERSION ships a favorite that refuses to load the new tool.js.
