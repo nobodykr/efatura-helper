@@ -1442,6 +1442,246 @@
       }
     },
     {
+      "key": "civa18_1a_taxa_reduzida",
+      "article": "CIVA 18.º n.º 1 a)",
+      "source_id": "civa-18",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+      "years": {
+        "2023": {
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2024": {
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2025": {
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2026": {
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": null
+        }
+      }
+    },
+    {
+      "key": "civa18_1b_taxa_intermedia",
+      "article": "CIVA 18.º n.º 1 b)",
+      "source_id": "civa-18",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+      "years": {
+        "2023": {
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2024": {
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2025": {
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2026": {
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": null
+        }
+      }
+    },
+    {
+      "key": "civa18_1c_taxa_normal",
+      "article": "CIVA 18.º n.º 1 c)",
+      "source_id": "civa-18",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+      "years": {
+        "2023": {
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2024": {
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2025": {
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2026": {
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": null
+        }
+      }
+    },
+    {
+      "key": "civa40_1a_limite_retalhista",
+      "article": "CIVA 40.º n.º 1 a)",
+      "source_id": "civa-40",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+      "years": {
+        "2023": {
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2024": {
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2025": {
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacoes do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º e Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29), com os mesmos limites",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2026": {
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor: Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": null
+        }
+      }
+    },
+    {
+      "key": "civa40_1b_limite_geral",
+      "article": "CIVA 40.º n.º 1 b)",
+      "source_id": "civa-40",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+      "years": {
+        "2023": {
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2024": {
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2025": {
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacoes do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º e Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29), com os mesmos limites",
+          "in_force": true,
+          "in_force_from_display": null
+        },
+        "2026": {
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor: Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": null
+        }
+      }
+    },
+    {
       "key": "cirs78b_1_despesas_gerais_pct",
       "article": "CIRS 78.º-B n.º 1",
       "source_id": "cirs-78b",
