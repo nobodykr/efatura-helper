@@ -260,6 +260,19 @@ const NEEDED_CATF = [
 ];
 const missingCatF = NEEDED_CATF.filter((k) => Object.values(ry).some((rs) => !rs[k]));
 if (missingCatF.length) bad("Category F rules missing in some year: " + missingCatF.join(", ")); else ok(`${NEEDED_CATF.length} Category F rules present for 2023 to 2026`);
+// Faturação issues documents with VAT: CIVA 18.º n.º 1 continental rates and the CIVA 40.º n.º 1 a)
+// and b) fatura simplificada limits, read on DRE on 2026-12-17 (the same wording 2023 to 2026).
+const NEEDED_INVOICING = {
+  civa18_1a_taxa_reduzida: 6, civa18_1b_taxa_intermedia: 13, civa18_1c_taxa_normal: 23,
+  civa40_1a_limite_retalhista: 1000, civa40_1b_limite_geral: 100,
+};
+const invoicingFails = fails;
+for (const [y, rs] of Object.entries(ry)) for (const [k, v] of Object.entries(NEEDED_INVOICING)) {
+  const r = rs[k];
+  if (!r) bad(`${y} ${k}: invoicing rule missing`);
+  else if (r.verified !== true || r.value !== v) bad(`${y} ${k}: ${JSON.stringify(r.value)} (verified ${r.verified}) != ${v}`);
+}
+if (fails === invoicingFails) ok(`${Object.keys(NEEDED_INVOICING).length} invoicing rules (VAT rates, fatura simplificada limits) verified for 2023 to 2026`);
 for (const [y, rs] of Object.entries(ry)) {
   if (y !== "2026" && rs.ebf45c_1_taxa_pct.in_force !== false) bad(`${y}: EBF 45.º-C must not be in force`);
   if (rs.cirs41_1_exclusao_gastos_financeiros.verified !== true) bad(`${y}: financial expenses exclusion must be verified`);

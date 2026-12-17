@@ -1,6 +1,6 @@
 {
   "_README": "Per-income-year IRS deduction rules, one self-contained rule set per year, for the past-year re-audit. A re-audit of year N MUST use year N's rules. Proven necessary: art. 78.º-E (rendas) changed in force in 2024, 2025 AND 2026, and is not a single ceiling but an escalonamento (15% base + majoracoes 50%/75%). Using today's value for a past year ships wrong numbers - the same green-but-wrong class as the Excel-serial and page-count bugs.",
-  "_structure": "years.<income_year>.rules.<key> holds {pct, ceiling, ...params, verified, source_law}. One year is authoritative only when every rule in it is verified=true. Downstream docs (deducoes.html, cae_sectors.json, Bible ch.15) should READ the current year from here instead of hardcoding their own copy - today they each carry a separate copy with no cross-check. Expense and IVA rules (slice R, added 2026-10-07): each rule-year also carries value (number, object or true for a rule with no number), unit (EUR, %, coeficiente, IAS = multiple of that year's ias rule, prazo, regra, cae), source_id (legal_sources.json id), source_law and dre_text (the exact DRE wording the value was read from; every item is one of that source's expect / expect_by_year strings, so verify_sources re-checks it; for a past year the string must be in expect_by_year[year], unless dre_text_scope is current_page: a note on today's page that names the year). verified=false means DRE does not answer for that year: value is null and a reader must return unknown, never another year's value. A rule-year with in_force false did not exist in that year's wording: verified true, value null, in_force_from (ISO) and in_force_from_display (PT-PT, table form); the absence is checked by the source's expect_absent_by_year. An unverified year may carry in_force_from when the rule started mid-year. A value computed from several DRE strings carries derived {formula, base, rate_pct, texts[{source_id, on?, text}]}: each text is checked by verify_sources (expect, expect_by_year or expect_on_date) and value = base x (1 + rate_pct/100). derived.kind phase_in instead carries {formula, from, from_rule, from_year, to, share_pct, texts}: from must equal the verified from_year/from_rule value, to must be printed in dre_text, and value = from + share_pct/100 x (to - from), rounded to cents. Unit cae maps each alinea to one or more space-separated CAE tokens; numeric tokens must occur with digit boundaries in dre_text and letter sections must occur as 'seccao <letter>' after normalization. Integer EUR values accept either grouped or ungrouped DRE digits with digit boundaries; 100 % also accepts 'totalidade do IVA'. 2026 lives in current_values_2026_verified_isolation.rules (same shape); IRS brackets for verified years live in escaloes_irs. Keys: ias, cirs25_1a_deducao_especifica, cirs31_1_coeficientes, cirs31_13_justificacao_pct, cirs31_14_parcial_pct, cirs31_15_prazo_portal, cirs31_16_valores_declarados, cirs32_remissao_circ, cirs33_5_habitacao_pct, cirs78b_4_fora_atividade, civa19_direito_deducao, civa20_operacoes_dedutiveis, civa21_exclusoes_pct, civa23_utilizacao_mista, civa53_limiar, civa53_3_sem_deducao. Personal-deduction keys: cirs78b_1_despesas_gerais_pct, cirs78b_1_despesas_gerais_limite, cirs78b_1_limite_por_sujeito_passivo, cirs78b_9_monoparental_pct, cirs78b_9_monoparental_limite, cirs78c_1_saude_pct, cirs78c_1_saude_limite, cirs78d_1_educacao_pct, cirs78d_1_educacao_limite, cirs78d_11_rendas_estudante_limite, cirs78d_11_rendas_estudante_acrescimo, cirs78e_1_pct, cirs78e_1a_rendas_limite, cirs78e_4a_rendas_limite_majorado, cirs78e_rendas_limite_ano, cirs78e_4a_rendas_limite_majorado_ano, cirs78e_1b_juros_limite, cirs78e_5a_juros_limite_majorado, cirs78f_1_iva_pct, cirs78f_1_limite_agregado, cirs78f_3_passes_pct, cirs78f_6_medicamentos_veterinarios_pct, cirs78f_7_jornais_revistas_pct, cirs78f_ginasios_pct, cirs78f_1_setores, cirs84_1_lares_pct, cirs84_1_lares_limite. Category F keys: cirs72_1e_prediais_pct, cirs72_2_habitacional_pct, cirs72_3_reducao_pp, cirs72_3_renovacao_pp, cirs72_4_reducao_pp, cirs72_5_reducao_pp, cirs72_13_englobamento_opcao, cirs72_20_perda_reducoes, cirs72_23_exclusao_renda_elevada, cirs72_24_reducao_adicional_pp, lei56_2023_50_7_contratos_abrangidos, lei56_2023_50_8_ambito_n2, ebf45c_1_taxa_pct, ebf45c_1_auferidos_ate, ebf45c_1_condicoes, dl97_2_2a_limite_renda_rmmg, dl97_2_2a_rmmg_2026, dl97_2_3_atualizacao_portaria, dl97_3_valor_renda_mensal, cirs41_1_gastos_dedutiveis, cirs41_1_exclusao_gastos_financeiros, cirs41_1_outras_exclusoes, cirs41_2_condominio, cirs41_3_permilagem, cirs41_4_imputacao_vpt_area, cirs41_5_imi_selo_ano, cirs41_6_sublocacao, cirs41_7_obras_24_meses_antes, cirs41_8_rendas_habitacao_propria, cirs41_comprovacao_documental. Unit pp means pontos percentuais (a number or an object of numbers), printed as \"<n> pontos percentuais\" with digits or Portuguese words; RMMG is a multiple of the RMMG of rmmg_reference_year, never the income year, with its euro value in rmmg_rule; data is an ISO date with value_display in DD/MM/YYYY and the long Portuguese form (for example \"31 de dezembro de 2029\") in dre_text. scope_rules and limit_rules name the keys of rules that condition this rule. A not-in-force rule-year may use in_force_evidence [{source_id, text}] instead of expect_absent_by_year when the DRE history starts with the article addition: each text must be in that source's expect and at least one must name in_force_from in ISO or long Portuguese form. Annual IRS keys: cirs68a_1_limiares and cirs68a_1_taxas hold the solidarity bands and rates (CIRS 68-A); cirs78_7_ambito, cirs78_7_a_sem_limite, cirs78_7_c_limite and cirs78_7_b_formula hold the global deduction scope, exemptions, cap and unverified image-only formula (CIRS 78 n. 7), while escaloes_irs year blocks with verified true carry media (column B) and source_id. IRS Jovem keys (verified only for 2025/2026): cirs12b_1_idade_maxima, cirs12b_1_anos_rendimentos, cirs12b_5_isencao_pct, cirs12b_5_limite, cirs12b_1_opcao_nao_dependente, cirs12b_3_interrupcao, cirs12b_9_exclusoes, lei45a_2024_116_2_contagem, cirs22_4_7_progressividade. Unit anos is an integer age or number of income years. Exemption percentage map keys ano_1 through ano_10 identify the counted income year, not the number of past benefit claims. These parameters alone do not certify a final annual tax assessment.",
+  "_structure": "years.<income_year>.rules.<key> holds {pct, ceiling, ...params, verified, source_law}. One year is authoritative only when every rule in it is verified=true. Downstream docs (deducoes.html, cae_sectors.json, Bible ch.15) should READ the current year from here instead of hardcoding their own copy - today they each carry a separate copy with no cross-check. Expense and IVA rules (slice R, added 2026-10-07): each rule-year also carries value (number, object or true for a rule with no number), unit (EUR, %, coeficiente, IAS = multiple of that year's ias rule, prazo, regra, cae), source_id (legal_sources.json id), source_law and dre_text (the exact DRE wording the value was read from; every item is one of that source's expect / expect_by_year strings, so verify_sources re-checks it; for a past year the string must be in expect_by_year[year], unless dre_text_scope is current_page: a note on today's page that names the year). verified=false means DRE does not answer for that year: value is null and a reader must return unknown, never another year's value. A rule-year with in_force false did not exist in that year's wording: verified true, value null, in_force_from (ISO) and in_force_from_display (PT-PT, table form); the absence is checked by the source's expect_absent_by_year. An unverified year may carry in_force_from when the rule started mid-year. A value computed from several DRE strings carries derived {formula, base, rate_pct, texts[{source_id, on?, text}]}: each text is checked by verify_sources (expect, expect_by_year or expect_on_date) and value = base x (1 + rate_pct/100). derived.kind phase_in instead carries {formula, from, from_rule, from_year, to, share_pct, texts}: from must equal the verified from_year/from_rule value, to must be printed in dre_text, and value = from + share_pct/100 x (to - from), rounded to cents. Unit cae maps each alinea to one or more space-separated CAE tokens; numeric tokens must occur with digit boundaries in dre_text and letter sections must occur as 'seccao <letter>' after normalization. Integer EUR values accept either grouped or ungrouped DRE digits with digit boundaries; 100 % also accepts 'totalidade do IVA'. 2026 lives in current_values_2026_verified_isolation.rules (same shape); IRS brackets for verified years live in escaloes_irs. Keys: ias, cirs25_1a_deducao_especifica, cirs31_1_coeficientes, cirs31_13_justificacao_pct, cirs31_14_parcial_pct, cirs31_15_prazo_portal, cirs31_16_valores_declarados, cirs32_remissao_circ, cirs33_5_habitacao_pct, cirs78b_4_fora_atividade, civa19_direito_deducao, civa20_operacoes_dedutiveis, civa21_exclusoes_pct, civa23_utilizacao_mista, civa53_limiar, civa53_3_sem_deducao. Invoicing keys (Faturacao, continent only): civa18_1a_taxa_reduzida, civa18_1b_taxa_intermedia, civa18_1c_taxa_normal, civa40_1a_limite_retalhista, civa40_1b_limite_geral. Personal-deduction keys: cirs78b_1_despesas_gerais_pct, cirs78b_1_despesas_gerais_limite, cirs78b_1_limite_por_sujeito_passivo, cirs78b_9_monoparental_pct, cirs78b_9_monoparental_limite, cirs78c_1_saude_pct, cirs78c_1_saude_limite, cirs78d_1_educacao_pct, cirs78d_1_educacao_limite, cirs78d_11_rendas_estudante_limite, cirs78d_11_rendas_estudante_acrescimo, cirs78e_1_pct, cirs78e_1a_rendas_limite, cirs78e_4a_rendas_limite_majorado, cirs78e_rendas_limite_ano, cirs78e_4a_rendas_limite_majorado_ano, cirs78e_1b_juros_limite, cirs78e_5a_juros_limite_majorado, cirs78f_1_iva_pct, cirs78f_1_limite_agregado, cirs78f_3_passes_pct, cirs78f_6_medicamentos_veterinarios_pct, cirs78f_7_jornais_revistas_pct, cirs78f_ginasios_pct, cirs78f_1_setores, cirs84_1_lares_pct, cirs84_1_lares_limite. Category F keys: cirs72_1e_prediais_pct, cirs72_2_habitacional_pct, cirs72_3_reducao_pp, cirs72_3_renovacao_pp, cirs72_4_reducao_pp, cirs72_5_reducao_pp, cirs72_13_englobamento_opcao, cirs72_20_perda_reducoes, cirs72_23_exclusao_renda_elevada, cirs72_24_reducao_adicional_pp, lei56_2023_50_7_contratos_abrangidos, lei56_2023_50_8_ambito_n2, ebf45c_1_taxa_pct, ebf45c_1_auferidos_ate, ebf45c_1_condicoes, dl97_2_2a_limite_renda_rmmg, dl97_2_2a_rmmg_2026, dl97_2_3_atualizacao_portaria, dl97_3_valor_renda_mensal, cirs41_1_gastos_dedutiveis, cirs41_1_exclusao_gastos_financeiros, cirs41_1_outras_exclusoes, cirs41_2_condominio, cirs41_3_permilagem, cirs41_4_imputacao_vpt_area, cirs41_5_imi_selo_ano, cirs41_6_sublocacao, cirs41_7_obras_24_meses_antes, cirs41_8_rendas_habitacao_propria, cirs41_comprovacao_documental. Unit pp means pontos percentuais (a number or an object of numbers), printed as \"<n> pontos percentuais\" with digits or Portuguese words; RMMG is a multiple of the RMMG of rmmg_reference_year, never the income year, with its euro value in rmmg_rule; data is an ISO date with value_display in DD/MM/YYYY and the long Portuguese form (for example \"31 de dezembro de 2029\") in dre_text. scope_rules and limit_rules name the keys of rules that condition this rule. A not-in-force rule-year may use in_force_evidence [{source_id, text}] instead of expect_absent_by_year when the DRE history starts with the article addition: each text must be in that source's expect and at least one must name in_force_from in ISO or long Portuguese form. Annual IRS keys: cirs68a_1_limiares and cirs68a_1_taxas hold the solidarity bands and rates (CIRS 68-A); cirs78_7_ambito, cirs78_7_a_sem_limite, cirs78_7_c_limite and cirs78_7_b_formula hold the global deduction scope, exemptions, cap and unverified image-only formula (CIRS 78 n. 7), while escaloes_irs year blocks with verified true carry media (column B) and source_id. IRS Jovem keys (verified only for 2025/2026): cirs12b_1_idade_maxima, cirs12b_1_anos_rendimentos, cirs12b_5_isencao_pct, cirs12b_5_limite, cirs12b_1_opcao_nao_dependente, cirs12b_3_interrupcao, cirs12b_9_exclusoes, lei45a_2024_116_2_contagem, cirs22_4_7_progressividade. Unit anos is an integer age or number of income years. Exemption percentage map keys ano_1 through ano_10 identify the counted income year, not the number of past benefit claims. These parameters alone do not certify a final annual tax assessment.",
   "_provenance": "Values come from each article's DEDICATED DRE page (2014-70048167-<id>), which exposes the in-force text + full 'Alteracoes ao artigo' history; the full consolidated render does NOT expose those accordions. Historical (past-year) text is read by viewing the article as-in-force at that year. source_law names the diploma that set the value for that year.",
   "_correction_windows": "How long each past year stays fixable is separate, in legal_sources.json: cppt-59 (substituicao), cppt-70 (reclamacao graciosa 120 dias), lgt-78 (revisao 4 anos, com limites).",
   "_status": "COMPLETE for 2023/2024/2025 and current 2026 base values (reviewed 2026-08-22): all 6 base ceilings plus global-limit and dependent structures. The 2025 rent ceiling is confirmed by Lei 36/2024 and the AT's 2025 deductions table; the 2026 rent ceiling is confirmed by DL 97/2026. Refinements remain for income-bracket-dependent increases.",
@@ -236,6 +236,66 @@
         "dre_text": [
           "estão excluídos do direito à dedução previsto nos artigos 19.º e 20.º"
         ]
+      },
+      "civa18_1a_taxa_reduzida": {
+        "article": "CIVA 18.º n.º 1 a)",
+        "value": 6,
+        "unit": "%",
+        "verified": true,
+        "source_id": "civa-18",
+        "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+        "dre_text": [
+          "constantes da lista i anexa a este diploma, a taxa de 6 %"
+        ],
+        "note": "Taxa reduzida: bens e servicos da lista I. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+      },
+      "civa18_1b_taxa_intermedia": {
+        "article": "CIVA 18.º n.º 1 b)",
+        "value": 13,
+        "unit": "%",
+        "verified": true,
+        "source_id": "civa-18",
+        "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+        "dre_text": [
+          "constantes da lista ii anexa a este diploma, a taxa de 13 %"
+        ],
+        "note": "Taxa intermedia: bens e servicos da lista II. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+      },
+      "civa18_1c_taxa_normal": {
+        "article": "CIVA 18.º n.º 1 c)",
+        "value": 23,
+        "unit": "%",
+        "verified": true,
+        "source_id": "civa-18",
+        "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor: Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29)",
+        "dre_text": [
+          "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+        ],
+        "note": "Taxa normal: restantes operacoes. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+      },
+      "civa40_1a_limite_retalhista": {
+        "article": "CIVA 40.º n.º 1 a)",
+        "value": 1000,
+        "unit": "EUR",
+        "verified": true,
+        "source_id": "civa-40",
+        "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor: Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29)",
+        "dre_text": [
+          "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000"
+        ],
+        "note": "Fatura simplificada em transmissoes de bens por retalhistas ou vendedores ambulantes a nao sujeitos passivos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c), aditada pelo Decreto-Lei 35/2025 (em vigor 29/03/2025), deixa o isento do art. 53.º emitir fatura simplificada sem limite de valor."
+      },
+      "civa40_1b_limite_geral": {
+        "article": "CIVA 40.º n.º 1 b)",
+        "value": 100,
+        "unit": "EUR",
+        "verified": true,
+        "source_id": "civa-40",
+        "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor: Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29)",
+        "dre_text": [
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        ],
+        "note": "Fatura simplificada nas restantes transmissoes de bens e prestacoes de servicos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c), aditada pelo Decreto-Lei 35/2025 (em vigor 29/03/2025), deixa o isento do art. 53.º emitir fatura simplificada sem limite de valor."
       },
       "cirs78b_1_despesas_gerais_pct": {
         "article": "CIRS 78.º-B n.º 1",
@@ -1202,6 +1262,8 @@
     "CIVA 20.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912254979",
     "CIVA 21.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-902104190",
     "CIVA 23.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-47463175",
+    "CIVA 18.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+    "CIVA 40.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
     "41.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-887423292",
     "72.º": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2014-70048167-1000777570",
     "EBF 45.º-C": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1989-34554075-1124763775",
@@ -1525,6 +1587,66 @@
           "in_force": false,
           "in_force_from": "2025-03-29",
           "in_force_from_display": "29/03/2025"
+        },
+        "civa18_1a_taxa_reduzida": {
+          "article": "CIVA 18.º n.º 1 a)",
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "constantes da lista i anexa a este diploma, a taxa de 6 %"
+          ],
+          "note": "Taxa reduzida: bens e servicos da lista I. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1b_taxa_intermedia": {
+          "article": "CIVA 18.º n.º 1 b)",
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "constantes da lista ii anexa a este diploma, a taxa de 13 %"
+          ],
+          "note": "Taxa intermedia: bens e servicos da lista II. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1c_taxa_normal": {
+          "article": "CIVA 18.º n.º 1 c)",
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+          ],
+          "note": "Taxa normal: restantes operacoes. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa40_1a_limite_retalhista": {
+          "article": "CIVA 40.º n.º 1 a)",
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "dre_text": [
+            "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000"
+          ],
+          "note": "Fatura simplificada em transmissoes de bens por retalhistas ou vendedores ambulantes a nao sujeitos passivos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c) (isento do art. 53.º sem limite) nao existia neste ano: so desde 29/03/2025 (Decreto-Lei 35/2025)."
+        },
+        "civa40_1b_limite_geral": {
+          "article": "CIVA 40.º n.º 1 b)",
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "dre_text": [
+            "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+          ],
+          "note": "Fatura simplificada nas restantes transmissoes de bens e prestacoes de servicos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c) (isento do art. 53.º sem limite) nao existia neste ano: so desde 29/03/2025 (Decreto-Lei 35/2025)."
         },
         "cirs78b_1_despesas_gerais_pct": {
           "article": "CIRS 78.º-B n.º 1",
@@ -2757,6 +2879,66 @@
           "in_force": false,
           "in_force_from": "2025-03-29",
           "in_force_from_display": "29/03/2025"
+        },
+        "civa18_1a_taxa_reduzida": {
+          "article": "CIVA 18.º n.º 1 a)",
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "constantes da lista i anexa a este diploma, a taxa de 6 %"
+          ],
+          "note": "Taxa reduzida: bens e servicos da lista I. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1b_taxa_intermedia": {
+          "article": "CIVA 18.º n.º 1 b)",
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "constantes da lista ii anexa a este diploma, a taxa de 13 %"
+          ],
+          "note": "Taxa intermedia: bens e servicos da lista II. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1c_taxa_normal": {
+          "article": "CIVA 18.º n.º 1 c)",
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacao do artigo em vigor no ano: Lei 12/2022, art. 286.º",
+          "dre_text": [
+            "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+          ],
+          "note": "Taxa normal: restantes operacoes. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa40_1a_limite_retalhista": {
+          "article": "CIVA 40.º n.º 1 a)",
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "dre_text": [
+            "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000"
+          ],
+          "note": "Fatura simplificada em transmissoes de bens por retalhistas ou vendedores ambulantes a nao sujeitos passivos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c) (isento do art. 53.º sem limite) nao existia neste ano: so desde 29/03/2025 (Decreto-Lei 35/2025)."
+        },
+        "civa40_1b_limite_geral": {
+          "article": "CIVA 40.º n.º 1 b)",
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacao do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º",
+          "dre_text": [
+            "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+          ],
+          "note": "Fatura simplificada nas restantes transmissoes de bens e prestacoes de servicos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). A alinea c) (isento do art. 53.º sem limite) nao existia neste ano: so desde 29/03/2025 (Decreto-Lei 35/2025)."
         },
         "cirs78b_1_despesas_gerais_pct": {
           "article": "CIRS 78.º-B n.º 1",
@@ -3997,6 +4179,66 @@
           "note": "So a redacao do DL 35/2025 (em vigor 2025-03-29) tem esta regra no art. 53.º; antes dessa data o art. 53.º nao a continha e a regra equivalente noutro artigo nao foi lida.",
           "in_force_from": "2025-03-29",
           "in_force_from_display": "29/03/2025"
+        },
+        "civa18_1a_taxa_reduzida": {
+          "article": "CIVA 18.º n.º 1 a)",
+          "value": 6,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (6 % desde 2010-07-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "dre_text": [
+            "constantes da lista i anexa a este diploma, a taxa de 6 %"
+          ],
+          "note": "Taxa reduzida: bens e servicos da lista I. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1b_taxa_intermedia": {
+          "article": "CIVA 18.º n.º 1 b)",
+          "value": 13,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 12-A/2010, art. 3.º (13 % desde 2010-07-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "dre_text": [
+            "constantes da lista ii anexa a este diploma, a taxa de 13 %"
+          ],
+          "note": "Taxa intermedia: bens e servicos da lista II. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa18_1c_taxa_normal": {
+          "article": "CIVA 18.º n.º 1 c)",
+          "value": 23,
+          "unit": "%",
+          "verified": true,
+          "source_id": "civa-18",
+          "source_law": "Lei 55-A/2010, art. 102.º (23 % desde 2011-01-01); redacoes do artigo em vigor no ano: Lei 12/2022, art. 286.º e Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29), com a mesma taxa",
+          "dre_text": [
+            "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+          ],
+          "note": "Taxa normal: restantes operacoes. Taxa do continente; a taxa aplicavel e a que vigora quando o imposto se torna exigivel (n.º 9). Acores e Madeira tem taxas proprias (n.º 3), fora deste registo."
+        },
+        "civa40_1a_limite_retalhista": {
+          "article": "CIVA 40.º n.º 1 a)",
+          "value": 1000,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacoes do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º e Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29), com os mesmos limites",
+          "dre_text": [
+            "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000"
+          ],
+          "note": "Fatura simplificada em transmissoes de bens por retalhistas ou vendedores ambulantes a nao sujeitos passivos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). Desde 29/03/2025 a alinea c), aditada pelo Decreto-Lei 35/2025, deixa o isento do art. 53.º emitir fatura simplificada sem limite de valor; antes dessa data, nao."
+        },
+        "civa40_1b_limite_geral": {
+          "article": "CIVA 40.º n.º 1 b)",
+          "value": 100,
+          "unit": "EUR",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_law": "Decreto-Lei 197/2012, art. 2.º (limite desde 2013-01-01); redacoes do artigo em vigor no ano: Decreto-Lei 28/2019, art. 36.º e Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29), com os mesmos limites",
+          "dre_text": [
+            "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+          ],
+          "note": "Fatura simplificada nas restantes transmissoes de bens e prestacoes de servicos, ate este valor. Limite medido sem IVA: 'o valor da fatura deve ser considerado sem inclusao do correspondente imposto (IVA)' (Oficio-circulado 30141/2013). Desde 29/03/2025 a alinea c), aditada pelo Decreto-Lei 35/2025, deixa o isento do art. 53.º emitir fatura simplificada sem limite de valor; antes dessa data, nao."
         },
         "cirs78b_1_despesas_gerais_pct": {
           "article": "CIRS 78.º-B n.º 1",

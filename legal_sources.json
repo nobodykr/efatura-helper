@@ -1084,6 +1084,79 @@
       }
     },
     {
+      "id": "civa-18",
+      "governs": "Taxas do IVA no continente: reduzida 6 % (lista I), intermedia 13 % (lista II), normal 23 %",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-912253825",
+      "type": "artigo",
+      "critical": true,
+      "dre_versao_id": "912253825",
+      "amended_by": "Decreto-Lei 33/2025, art. 2.º (em vigor 2025-03-29: alterou outros numeros, o n.º 1 ficou igual); antes Lei 12/2022, art. 286.º (2022-06-28). Taxas do n.º 1: 6 % e 13 % desde a Lei 12-A/2010, art. 3.º (2010-07-01), 23 % desde a Lei 55-A/2010, art. 102.º (2011-01-01)",
+      "why_it_matters": "A Faturacao cobra IVA por linha a estas taxas (codigos RED, INT, NOR) no regime normal.",
+      "expect": [
+        "18.º",
+        "constantes da lista i anexa a este diploma, a taxa de 6 %",
+        "constantes da lista ii anexa a este diploma, a taxa de 13 %",
+        "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+      ],
+      "expect_by_year": {
+        "2023": [
+          "constantes da lista i anexa a este diploma, a taxa de 6 %",
+          "constantes da lista ii anexa a este diploma, a taxa de 13 %",
+          "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+        ],
+        "2024": [
+          "constantes da lista i anexa a este diploma, a taxa de 6 %",
+          "constantes da lista ii anexa a este diploma, a taxa de 13 %",
+          "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+        ],
+        "2025": [
+          "constantes da lista i anexa a este diploma, a taxa de 6 %",
+          "constantes da lista ii anexa a este diploma, a taxa de 13 %",
+          "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+        ],
+        "2026": [
+          "constantes da lista i anexa a este diploma, a taxa de 6 %",
+          "constantes da lista ii anexa a este diploma, a taxa de 13 %",
+          "Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23 %"
+        ]
+      },
+      "source_note": "Lido em 2026-12-17 com o metodo do registo: pagina DEDICADA do artigo (id = FragmentoVersaoId do TOC do Anexo IV, o CIVA; o DL 102/2008 traz tambem o RITI no Anexo V com os mesmos nomes de artigo) e, para anos passados, o historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs). Taxas das Regioes Autonomas (n.º 3) fora deste registo."
+    },
+    {
+      "id": "civa-40",
+      "governs": "Faturas simplificadas: limite de 1 000 EUR (retalhistas a nao sujeitos passivos) e de 100 EUR (restantes operacoes); sem limite para o isento do art. 53.º desde 2025-03-29",
+      "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+      "type": "artigo",
+      "critical": true,
+      "dre_versao_id": "914316096",
+      "amended_by": "Decreto-Lei 35/2025, art. 2.º (em vigor 2025-03-29: aditou a alinea c) do n.º 1); antes Decreto-Lei 28/2019, art. 36.º (2019-02-16). Limites do n.º 1 a) e b) desde o Decreto-Lei 197/2012, art. 2.º (2013-01-01)",
+      "why_it_matters": "A Faturacao so emite fatura simplificada (FS) dentro destes limites, medidos sem IVA (Oficio-circulado 30141/2013).",
+      "expect": [
+        "40.º",
+        "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
+        "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+      ],
+      "expect_by_year": {
+        "2023": [
+          "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        ],
+        "2024": [
+          "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        ],
+        "2025": [
+          "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        ],
+        "2026": [
+          "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        ]
+      },
+      "source_note": "Lido em 2026-12-17 com o metodo do registo: pagina DEDICADA do artigo (id = FragmentoVersaoId do TOC do Anexo IV, o CIVA; o DL 102/2008 traz tambem o RITI no Anexo V com os mesmos nomes de artigo) e, para anos passados, o historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs)."
+    },
+    {
       "id": "ias-2023",
       "governs": "Valor do IAS em 2023",
       "url": "https://diariodarepublica.pt/dr/detalhe/portaria/298-2022-204841038",
