@@ -1134,7 +1134,8 @@
       "expect": [
         "40.º",
         "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
-        "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+        "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100",
+        "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
       ],
       "expect_by_year": {
         "2023": [
@@ -1151,10 +1152,29 @@
         ],
         "2026": [
           "vendedores ambulantes a não sujeitos passivos, quando o valor da fatura não for superior a (euro) 1000",
-          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100"
+          "Outras transmissões de bens e prestações de serviços em que o montante da fatura não seja superior a (euro) 100",
+          "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
         ]
       },
-      "source_note": "Lido em 2026-12-17 com o metodo do registo: pagina DEDICADA do artigo (id = FragmentoVersaoId do TOC do Anexo IV, o CIVA; o DL 102/2008 traz tambem o RITI no Anexo V com os mesmos nomes de artigo) e, para anos passados, o historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs)."
+      "source_note": "Lido em 2026-12-17 com o metodo do registo: pagina DEDICADA do artigo (id = FragmentoVersaoId do TOC do Anexo IV, o CIVA; o DL 102/2008 traz tambem o RITI no Anexo V com os mesmos nomes de artigo) e, para anos passados, o historico de versoes da mesma pagina ('Ver alteracoes ao texto'). expect = pagina atual; expect_by_year[Y] = redacao em vigor a 01-01-Y E a 31-12-Y (fiscal-monitor verify_sources.mjs). Alinea c) do n.º 1 lida em 2026-12-17 na pagina atual; aditada pelo Decreto-Lei 35/2025, art. 2.º (copia da AT: https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_35_2025.pdf), em vigor 2025-03-29: ausente das redacoes de 2023 e 2024 e de 28/03/2025.",
+      "expect_absent_by_year": {
+        "2023": [
+          "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
+        ],
+        "2024": [
+          "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
+        ]
+      },
+      "expect_absent_on_date": {
+        "2025-03-28": [
+          "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
+        ]
+      },
+      "expect_on_date": {
+        "2025-03-29": [
+          "Transmissões de bens e prestações de serviços efetuadas por sujeitos passivos abrangidos pelo regime de isenção previsto no artigo 53.º"
+        ]
+      }
     },
     {
       "id": "ias-2023",

@@ -273,6 +273,16 @@ for (const [y, rs] of Object.entries(ry)) for (const [k, v] of Object.entries(NE
   else if (r.verified !== true || r.value !== v) bad(`${y} ${k}: ${JSON.stringify(r.value)} (verified ${r.verified}) != ${v}`);
 }
 if (fails === invoicingFails) ok(`${Object.keys(NEEDED_INVOICING).length} invoicing rules (VAT rates, fatura simplificada limits) verified for 2023 to 2026`);
+// CIVA 40.º n.º 1 c) (Decreto-Lei 35/2025, in force 2025-03-29): a fatura simplificada of any value for the
+// art. 53.º exempt. Not in force in 2023 and 2024, unknown for 2025 (it started mid-year), verified for 2026.
+{
+  const c = (y) => ry[y].civa40_1c_isencao_art53 || {};
+  const before = fails;
+  for (const y of ["2023", "2024"]) if (c(y).in_force !== false || c(y).in_force_from !== "2025-03-29") bad(`${y} civa40_1c_isencao_art53 must not be in force`);
+  if (c("2025").verified !== false || c("2025").value !== null || c("2025").in_force_from !== "2025-03-29") bad("2025 civa40_1c_isencao_art53 must be unknown from 2025-03-29");
+  if (c("2026").verified !== true || c("2026").value !== true || c("2026").in_force_from !== "2025-03-29") bad("2026 civa40_1c_isencao_art53 must be verified from 2025-03-29");
+  if (fails === before) ok("CIVA 40.º n.º 1 c): not in force 2023-2024, unknown 2025, verified 2026 from 29/03/2025");
+}
 for (const [y, rs] of Object.entries(ry)) {
   if (y !== "2026" && rs.ebf45c_1_taxa_pct.in_force !== false) bad(`${y}: EBF 45.º-C must not be in force`);
   if (rs.cirs41_1_exclusao_gastos_financeiros.verified !== true) bad(`${y}: financial expenses exclusion must be verified`);

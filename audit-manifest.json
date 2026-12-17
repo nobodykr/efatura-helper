@@ -1682,6 +1682,54 @@
       }
     },
     {
+      "key": "civa40_1c_isencao_art53",
+      "article": "CIVA 40.º n.º 1 c)",
+      "source_id": "civa-40",
+      "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+      "years": {
+        "2023": {
+          "value": null,
+          "unit": "regra",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 35/2025, art. 2.º, aditou a alinea c) ao n.º 1 do art. 40.º (em vigor 2025-03-29)",
+          "in_force": false,
+          "in_force_from_display": "29/03/2025"
+        },
+        "2024": {
+          "value": null,
+          "unit": "regra",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 35/2025, art. 2.º, aditou a alinea c) ao n.º 1 do art. 40.º (em vigor 2025-03-29)",
+          "in_force": false,
+          "in_force_from_display": "29/03/2025"
+        },
+        "2025": {
+          "value": null,
+          "unit": "regra",
+          "verified": false,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": null,
+          "in_force": true,
+          "in_force_from_display": "29/03/2025"
+        },
+        "2026": {
+          "value": true,
+          "unit": "regra",
+          "verified": true,
+          "source_id": "civa-40",
+          "source_url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34500675-914316096",
+          "source_law": "Decreto-Lei 35/2025, art. 2.º, aditou a alinea c) ao n.º 1 do art. 40.º (em vigor 2025-03-29)",
+          "in_force": true,
+          "in_force_from_display": "29/03/2025"
+        }
+      }
+    },
+    {
       "key": "cirs78b_1_despesas_gerais_pct",
       "article": "CIRS 78.º-B n.º 1",
       "source_id": "cirs-78b",
